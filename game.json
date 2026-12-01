@@ -1,0 +1,60 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "title": "Paper Plane",
+  "description": "Tap to keep a paper plane gliding across a doodled school notebook, through the gaps between pencils and rulers. A free one-tap game in your browser.",
+  "about": "Paper Plane is a one-tap flying game drawn like the margins of a school notebook. A little folded paper plane glides across lined pages full of doodles, stars and scribbles, and the way forward is blocked by giant pencils and rulers with narrow gaps between them.\n\nThe plane slowly sinks on its own. Every tap gives it a quick lift, so flying is all about rhythm: tap too often and you hit the top, wait too long and you nose-dive into the pencils below. Each obstacle you pass is a point, and the gold stars drawn between them are worth a bonus point if you can catch them along the way.\n\nThe pages scroll faster and the gaps grow narrower as your score rises, so the game gets tougher the longer you last. One touch of a pencil and the plane is crumpled. How many pages can you cross before the bell rings?",
+  "howToPlay": "Tap, click or press Space to give the plane a lift. Between taps it glides down. Fly through the gaps between the pencils and rulers without touching them or the edges of the page. Each gap passed and each star collected scores a point.",
+  "controls": [
+    {
+      "input": "Tap / Click",
+      "action": "Lift the plane"
+    },
+    {
+      "input": "Space / ↑",
+      "action": "Lift with the keyboard"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause"
+    }
+  ],
+  "tips": [
+    "Find a steady rhythm instead of tapping in panic.",
+    "Aim for the lower half of each gap: one tap lifts you quite a lot.",
+    "Only chase stars that are already on your path.",
+    "The game speeds up slowly, so stay relaxed."
+  ],
+  "faq": [
+    {
+      "question": "Is Paper Plane free to play?",
+      "answer": "Yes. Paper Plane is free and runs in your browser with no download or account."
+    },
+    {
+      "question": "Does it get harder?",
+      "answer": "Yes. The notebook scrolls faster and the gaps get narrower as your score goes up."
+    },
+    {
+      "question": "Can I play on a phone?",
+      "answer": "Yes. Just tap anywhere on the screen to lift the plane."
+    }
+  ],
+  "category": "Arcade",
+  "tags": [
+    "paper plane",
+    "one tap",
+    "arcade",
+    "doodle",
+    "flying"
+  ],
+  "author": "PewPlay",
+  "playMode": "SinglePlayer",
+  "orientation": "any",
+  "cover": "cover.jpg",
+  "screenshots": [
+    "screenshots/1.jpg",
+    "screenshots/2.jpg",
+    "screenshots/3.jpg"
+  ],
+  "added": "2026-12-01",
+  "draft": false
+}

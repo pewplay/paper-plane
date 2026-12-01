@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Paper Plane</title>
+  <link rel="stylesheet" href="style.css">
+  <style>:root { --bg: #f6f1e3; --accent: #2f6fd6; --icon-bg: rgba(0,0,0,.08); --icon-fg: #333; }</style>
+</head>
+<body>
+  <main id="game-container">
+    <canvas id="game" aria-label="Paper Plane game area"></canvas>
+
+    <div class="topbar">
+      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+    </div>
+
+    <!-- Menu / pausa / fine partita -->
+    <div id="overlay" class="overlay">
+      <div class="overlay-content">
+        <h1 id="overlay-title"></h1>
+        <p id="overlay-text"></p>
+        <div id="overlay-choices"></div>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
+  <script>window.PP_INFO = {"howToPlay": "Tap, click or press Space to give the plane a lift. Between taps it glides down. Fly through the gaps between the pencils and rulers without touching them or the edges of the page. Each gap passed and each star collected scores a point.", "controls": [{"input": "Tap / Click", "action": "Lift the plane"}, {"input": "Space / ↑", "action": "Lift with the keyboard"}, {"input": "Esc / P", "action": "Pause"}], "tips": ["Find a steady rhythm instead of tapping in panic.", "Aim for the lower half of each gap: one tap lifts you quite a lot.", "Only chase stars that are already on your path.", "The game speeds up slowly, so stay relaxed."]};</script>
+  <script src="kit.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
