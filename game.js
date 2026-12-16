@@ -63,6 +63,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var ui = {
     corner: $('corner'), btnPause: $('btn-pause'), btnSound: $('btn-sound'),
+    hudMode: $('hud-mode'), hudModeName: $('hud-mode-name'), hudModeSub: $('hud-mode-sub'),
+    scoreboard: $('scoreboard'), sbScore: $('sb-score'), sbStars: $('sb-stars'), sbRule: $('sb-rule'),
     sr: $('sr-status'), start: $('start'), record: $('record'),
     overlay: $('overlay'), ovTitle: $('ov-title'), ovName: $('ov-name'),
     ovText: $('ov-text'), ovPrimary: $('ov-primary'), ovSecondary: $('ov-secondary')
@@ -70,6 +72,23 @@
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
   function announce(msg) { if (ui.sr) ui.sr.textContent = msg; }
+  var hudCache = '';
+  function syncHud() {
+    var key = state + '|' + mode + '|' + score() + '|' + starCount + '|' + shield + '|' + bests[mode];
+    if (key === hudCache) return;
+    hudCache = key;
+    var inGame = state === 'playing' || state === 'paused' || state === 'over';
+    ui.hudMode.classList.toggle('hidden', !inGame);
+    ui.scoreboard.classList.toggle('hidden', !inGame);
+    ui.btnPause.classList.toggle('hidden', !inGame);
+    ui.btnSound.classList.toggle('hidden', !inGame);
+    ui.hudModeName.textContent = conf().label + (mode === 'turbo' ? ' ×1.5' : '');
+    ui.hudModeSub.textContent = 'Best ' + Math.max(bests[mode], score()) +
+      (shield ? ' · shield ready ◎' : mode === 'gentle' ? ' · shield spent' : '');
+    ui.sbScore.textContent = String(score());
+    ui.sbStars.textContent = '★ ' + starCount;
+    ui.sbRule.textContent = mode === 'turbo' ? 'score ×1.5' : 'gap + star = 1 pt';
+  }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function lerp(a, b, t) { return a + (b - a) * t; }
 
@@ -199,7 +218,7 @@
     state = 'playing';
     ui.start.classList.add('hidden');
     ui.overlay.classList.add('hidden');
-    ui.corner.classList.remove('hidden');
+    syncHud();
     announce(conf().label + ' flight started. Tap to fly.' +
              (shield ? ' Sticky-note shield ready.' : ''));
   }
@@ -207,7 +226,7 @@
     state = 'menu'; auto = false;
     prep(1234567);
     ui.overlay.classList.add('hidden');
-    ui.corner.classList.add('hidden');
+    syncHud();
     ui.start.classList.remove('hidden');
     refreshRecord();
   }
@@ -305,6 +324,7 @@
         e.preventDefault();
       }
     } else if (e.code === 'Escape' || e.code === 'KeyP') {
+      if (e.code === 'Escape' && fsElement()) return; // Esc leaves fullscreen, no pause
       if (state === 'playing') pause();
       else if (state === 'paused') resume();
     } else if (e.code === 'KeyM') {
@@ -604,34 +624,25 @@
     ctx.globalAlpha = 1;
     ctx.restore();
 
-    // HUD
+    // Banner + first-tap hint on canvas; score/mode are DOM HUD.
     if (state === 'playing' || state === 'paused' || state === 'over') {
-      ctx.textAlign = 'left';
-      ctx.font = 'italic 800 ' + Math.round(30 * Math.min(1.2, geo.s) + 6) + 'px system-ui, sans-serif';
-      ctx.fillStyle = pal.hud;
-      ctx.fillText(String(score()), 34, 40);
-      ctx.font = 'italic 600 13px system-ui, sans-serif';
-      ctx.fillStyle = pal.hudDim;
-      var line = conf().label + ' · best ' + Math.max(bests[mode], score());
-      if (starCount) line += ' · ★ ' + starCount;
-      if (shield) line += ' · shield ◎';
-      ctx.fillText(line, 34, 62);
       if (banner) {
         var ba = banner.t < 0.2 ? banner.t / 0.2 : Math.max(0, 1 - (banner.t - 1.1) / 0.5);
         ctx.globalAlpha = clamp(ba, 0, 1);
         ctx.textAlign = 'center';
         ctx.font = 'italic 800 ' + Math.round(34 * geo.s + 10) + 'px system-ui, sans-serif';
         ctx.fillStyle = '#e0a020';
-        ctx.fillText(banner.text, W / 2, H * 0.24);
+        ctx.fillText(banner.text, W / 2, H * 0.3);
         ctx.globalAlpha = 1;
       }
       if (state === 'playing' && !started && !auto) {
         ctx.textAlign = 'center';
         ctx.font = 'italic 700 20px system-ui, sans-serif';
         ctx.fillStyle = pal.hud;
-        ctx.fillText('Tap to fly!', W / 2, gy(VH * 0.7));
+        ctx.fillText('Tap anywhere to fly!', W / 2, gy(VH * 0.72));
       }
     }
+    syncHud();
   }
 
   /* Main loop: fixed-step simulation, render each frame. */
@@ -668,6 +679,33 @@
     Snd.init(); Snd.setMuted(!Snd.muted); syncSoundBtn();
     e.currentTarget.blur();
   });
+
+  var btnFs = $('btn-fullscreen');
+  /* Fullscreen: red button in-game, also in the menu. Hidden when the
+     browser has no element fullscreen (iPhone Safari) or refuses. */
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function (e) {
+    e.currentTarget.blur();
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
+  });
+  btnFs.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
 
   /* Screenshot/test hook: arrange(n) puts a flight on screen with the
      autopilot flying (as the original demo did), state() reads it. */

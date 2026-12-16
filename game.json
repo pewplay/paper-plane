@@ -3,7 +3,7 @@
   "title": "Paper Plane",
   "description": "Tap to keep a paper plane gliding across a doodled notebook, through the gaps between pencils and rulers. A free one-tap game in your browser.",
   "about": "Paper Plane is a one-tap flying game drawn like the margins of a school notebook. A little folded paper plane glides across lined pages full of doodles, stars and scribbles, and the way forward is blocked by giant pencils and rulers with narrow gaps between them.\n\nThe plane slowly sinks on its own. Every tap gives it a quick lift, so flying is all about rhythm: tap too often and you hit the top of the page, wait too long and you nose-dive into the pencils below. Each gap you pass is a point, and the gold stars drawn between them are worth a bonus point if you can catch them along the way.\n\nClassic is the original notebook: the pages scroll faster and the gaps grow narrower as your score rises. Gentle mode has wider gaps, a slower page and a sticky-note shield that saves you from one crumple. Turbo is faster and tighter from the first pencil, with score and a half again. One touch of a pencil and the plane is crumpled. How many pages can you cross before the bell rings?",
-  "howToPlay": "Tap, click or press Space to give the plane a lift. Between taps it glides down. Fly through the gaps between the pencils and rulers without touching them or the dashed edges of the page. Each gap passed and each star collected scores a point. In Gentle mode your sticky-note shield saves you from one crumple.",
+  "howToPlay": "Tap, click or press Space to give the plane a lift. Between taps it glides down. Fly through the gaps between the pencils and rulers without touching them or the dashed edges of the page. Each gap passed and each star collected scores a point. In Gentle mode your sticky-note shield saves you from one crumple. The red button at the top right switches fullscreen on and off.",
   "controls": [
     {
       "input": "Tap / Click",
@@ -20,6 +20,10 @@
     {
       "input": "M",
       "action": "Mute"
+    },
+    {
+      "input": "Red button (top right)",
+      "action": "Fullscreen on/off"
     }
   ],
   "tips": [
@@ -40,7 +44,7 @@
     },
     {
       "question": "Can I play on a phone?",
-      "answer": "Yes. Just tap anywhere on the screen to lift the plane. Landscape gives you the best view of the page ahead."
+      "answer": "Yes. Just tap anywhere on the screen to lift the plane — no on-screen buttons in the way. Landscape gives you the best view of the page ahead, and the red button at the top right switches fullscreen on and off."
     }
   ],
   "category": "Arcade",
