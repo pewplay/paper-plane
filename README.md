@@ -6,7 +6,7 @@ Tap to keep a paper plane gliding across a doodled notebook, through the gaps be
 
 ## How to play
 
-Tap, click or press Space to give the plane a lift. Between taps it glides down. Fly through the gaps between the pencils and rulers without touching them or the dashed edges of the page. Each gap passed and each star collected scores a point. In Gentle mode your sticky-note shield saves you from one crumple.
+Tap, click or press Space to give the plane a lift. Between taps it glides down. Fly through the gaps between the pencils and rulers without touching them or the dashed edges of the page. Each gap passed and each star collected scores a point. In Gentle mode your sticky-note shield saves you from one crumple. Tap anywhere — there are no on-screen flight buttons; the red button at the top right switches fullscreen on and off.
 
 | Input | Action |
 |---|---|
@@ -14,6 +14,7 @@ Tap, click or press Space to give the plane a lift. Between taps it glides down.
 | Space / ↑ / W | Lift with the keyboard |
 | Esc / P | Pause |
 | M | Mute |
+| Red button (top right) | Fullscreen on/off |
 
 ## Run it locally
 
