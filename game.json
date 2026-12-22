@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Paper Plane",
-  "description": "Tap to keep a paper plane gliding across a doodled notebook, through the gaps between pencils and rulers. A free one-tap game in your browser.",
+  "seoTitle": "Paper Plane: Free One Tap Flying Game Online",
+  "description": "Paper Plane is a free online one-tap flying game: glide across a doodled notebook and slip through gaps between pencils and rulers.",
   "about": "Paper Plane is a one-tap flying game drawn like the margins of a school notebook. A little folded paper plane glides across lined pages full of doodles, stars and scribbles, and the way forward is blocked by giant pencils and rulers with narrow gaps between them.\n\nThe plane slowly sinks on its own. Every tap gives it a quick lift, so flying is all about rhythm: tap too often and you hit the top of the page, wait too long and you nose-dive into the pencils below. Each gap you pass is a point, and the gold stars drawn between them are worth a bonus point if you can catch them along the way.\n\nClassic is the original notebook: the pages scroll faster and the gaps grow narrower as your score rises. Gentle mode has wider gaps, a slower page and a sticky-note shield that saves you from one crumple. Turbo is faster and tighter from the first pencil, with score and a half again. One touch of a pencil and the plane is crumpled. How many pages can you cross before the bell rings?",
-  "howToPlay": "Tap, click or press Space to give the plane a lift. Between taps it glides down. Fly through the gaps between the pencils and rulers without touching them or the dashed edges of the page. Each gap passed and each star collected scores a point. In Gentle mode your sticky-note shield saves you from one crumple. The red button at the top right switches fullscreen on and off.",
+  "howToPlay": "Paper Plane is a one-tap flying game where you guide a folded plane through gaps between giant pencils and rulers. The plane slowly sinks on its own. Tap, click or press Space to give it a quick lift, and find a steady rhythm. Do not touch the obstacles or the dashed edges of the page.\n\nEach gap you pass scores a point, and each gold star you collect adds a bonus point. One touch crumples the plane. In Classic, the pages scroll faster and gaps narrow as your score rises. Gentle has wider gaps, a slower page and a sticky-note shield that saves you once. Turbo is faster and tighter from the start and scores half as much again.",
   "controls": [
     {
       "input": "Tap / Click",
@@ -35,6 +36,18 @@
   ],
   "faq": [
     {
+      "question": "How do you play Paper Plane?",
+      "answer": "Tap to lift the plane and pause between taps to let it glide down. Thread it through each gap and collect stars that sit along your path."
+    },
+    {
+      "question": "What modes does Paper Plane have?",
+      "answer": "There are three: Classic, Gentle and Turbo. Gentle is slower with a one-time shield, Classic gets harder as you score, and Turbo starts fast and pays more."
+    },
+    {
+      "question": "Can you play Paper Plane with a keyboard?",
+      "answer": "Yes. Press Space, W or the Up arrow to lift the plane, P or Esc to pause, and M to mute. Mouse clicks also work."
+    },
+    {
       "question": "Is Paper Plane free to play?",
       "answer": "Yes. Paper Plane is free and runs in your browser with no download or account."
     },
@@ -44,7 +57,7 @@
     },
     {
       "question": "Can I play on a phone?",
-      "answer": "Yes. Just tap anywhere on the screen to lift the plane — no on-screen buttons in the way. Landscape gives you the best view of the page ahead, and the red button at the top right switches fullscreen on and off."
+      "answer": "Yes. Just tap anywhere on the screen to lift the plane, with no on-screen buttons in the way. Landscape gives you the best view of the page ahead."
     }
   ],
   "category": "Arcade",
